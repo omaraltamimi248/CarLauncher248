@@ -140,6 +140,59 @@
   body.map-box #drive .attrib { right:12px; left:auto; bottom:7px; }
   body.map-box #drive .nogps { top:12px; left:50%; margin-left:-92px; }
 
+
+  /* ---------- البطاقة الثابتة ---------- */
+  #spStatic { display:none; }
+  body.sp-static #spStatic { display:block; }
+  body.sp-static #sidepanel .sp-time,
+  body.sp-static #sidepanel .sp-prayer { display:none; }
+  #spStatic .st-time { display:flex; align-items:baseline; gap:6px; }
+  #spStatic .st-hm { font-size:36px; font-family:Roboto,Arial,sans-serif; direction:ltr; letter-spacing:-1px; line-height:1; color:#F2F5FA; }
+  #spStatic .st-ap { font-size:15px; color:#9AA4B2; }
+  #spStatic .st-date { font-size:13.5px; color:#E6ECF5; margin-top:4px; }
+  #spStatic .st-date2 { font-size:11px; color:#7C8798; margin-top:1px; }
+  #spStatic .st-wx { display:flex; align-items:center; gap:8px; margin-top:5px; font-size:12.5px; color:#AEB6C2; }
+  #spStatic .st-wx .d { font-size:17px; color:#EAF1FF; direction:ltr; font-family:Roboto,Arial,sans-serif; }
+  #spStatic .st-next { margin-top:8px; padding:8px 11px; border-radius:16px;
+    background:linear-gradient(135deg,rgba(76,130,232,.22),rgba(76,130,232,.10));
+    border:1px solid rgba(143,182,255,.28); }
+  #spStatic .brow { display:flex; align-items:center; justify-content:space-between; }
+  #spStatic .st-next .n { font-size:15.5px; color:#EAF1FF; }
+  #spStatic .st-next .s { font-size:10.5px; color:#9FC2FF; margin-top:2px; }
+  #spStatic .st-next .v { font-size:20px; color:#EAF1FF; direction:ltr; font-family:Roboto,Arial,sans-serif; }
+  #spStatic .st-next .c { font-size:10.5px; color:#9FC2FF; direction:ltr; }
+  #spStatic .pbar { height:3px; border-radius:3px; background:rgba(255,255,255,.14); margin-top:9px; overflow:hidden; }
+  #spStatic .pbar i { display:block; height:100%; background:linear-gradient(90deg,#2FA36B,#63DCA2); border-radius:3px; }
+  #spStatic .st-grid { display:grid; grid-template-columns:1fr 1fr; gap:5px; margin-top:7px; }
+  #spStatic .pg { display:flex; justify-content:space-between; padding:5px 8px; border-radius:10px;
+    background:rgba(255,255,255,.035); border:1px solid rgba(255,255,255,.05); font-size:13px; color:#C6CDD8; }
+  #spStatic .pg .t { direction:ltr; color:#8A93A1; }
+  #spStatic .pg.now { background:rgba(76,130,232,.18); border-color:rgba(143,182,255,.28); color:#EAF1FF; }
+  #spStatic .pg.now .t { color:#9FC2FF; }
+  #spStatic .st-days { display:flex; justify-content:space-between; gap:4px; margin-top:7px; padding:5px 6px;
+    border-radius:12px; background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.055); }
+  #spStatic .sd { text-align:center; flex:1; }
+  #spStatic .sd .n { font-size:10.5px; color:#7C8798; }
+  #spStatic .sd .i { font-size:13px; margin:1px 0; }
+  #spStatic .sd .v { font-size:11px; color:#C6CDD8; direction:ltr; }
+  #spStatic .st-maint { margin-top:7px; padding:7px 10px; border-radius:12px;
+    background:rgba(255,255,255,.035); border:1px solid rgba(255,255,255,.05); }
+  #spStatic .ml { display:flex; justify-content:space-between; font-size:12px; color:#8A93A1; line-height:1.6; }
+  #spStatic .ml b { color:#EAF1FF; font-weight:500; }
+  #spStatic .mbar { height:5px; border-radius:4px; background:rgba(255,255,255,.08); margin:4px 0 2px; overflow:hidden; }
+  #spStatic .mbar i { display:block; height:100%; background:linear-gradient(90deg,#4C82E8,#8FB6FF); border-radius:4px; }
+  body.day #spStatic .st-hm { color:#1B2430; }
+  body.day #spStatic .st-date { color:#2A3440; }
+  body.day #spStatic .st-wx { color:#4A5563; }
+  body.day #spStatic .st-next { background:linear-gradient(135deg,rgba(44,98,201,.12),rgba(44,98,201,.05)); border-color:rgba(44,98,201,.22); }
+  body.day #spStatic .st-next .n, body.day #spStatic .st-next .v { color:#1E4EA8; }
+  body.day #spStatic .st-next .s, body.day #spStatic .st-next .c { color:#3D74C9; }
+  body.day #spStatic .pg { background:rgba(16,24,40,.04); border-color:rgba(16,24,40,.06); color:#39424F; }
+  body.day #spStatic .st-days, body.day #spStatic .st-maint { background:rgba(16,24,40,.03); border-color:rgba(16,24,40,.06); }
+  body.day #spStatic .st-days .v { color:#39424F; }
+  body.day #spStatic .ml { color:#586372; }
+  body.day #spStatic .ml b { color:#1E2A38; }
+
   /* ---------- DRIVE ---------- */
   .drive { position:absolute; top:0; left:0; width:1024px; height:600px; padding:58px 34px 24px; display:flex; z-index:1; }
   .drive > .left { order:2; margin-right:24px; }
@@ -565,6 +618,26 @@
       <div class="clockcard" id="sideHostPark">
         <div id="sidepanel">
           <div class="spclose" onclick="closeOverlayPanel()">✕</div>
+          <div class="sp-card" id="spStatic">
+            <div class="st-time"><span class="st-hm" id="stClock">—</span><span class="st-ap" id="stAmpm">م</span></div>
+            <div class="st-date" id="stDateH">—</div>
+            <div class="st-date2" id="stDateG">—</div>
+            <div class="st-wx"><span id="stWxi">☀️</span><span class="d" id="stDeg">—</span><span id="stCond">—</span></div>
+            <div class="st-next">
+              <div class="brow">
+                <div><div class="n" id="stPName">—</div><div class="s" id="stPRem">—</div></div>
+                <div style="text-align:left"><div class="v" id="stPTime">—</div><div class="c" id="stPCount">—</div></div>
+              </div>
+              <div class="pbar"><i id="stPBar" style="width:0%"></i></div>
+            </div>
+            <div class="st-grid" id="stGrid"></div>
+            <div class="st-days" id="stDays"></div>
+            <div class="st-maint">
+              <div class="ml"><span>الزيت</span><span id="stOil">—</span></div>
+              <div class="mbar"><i id="stOilBar" style="width:0%"></i></div>
+              <div class="ml"><span>المسافة اليوم</span><b id="stKm">0 كم</b></div>
+            </div>
+          </div>
           <div class="sp-card sp-time">
             <div class="row"><span class="sp-date" id="date1">—</span><div class="grow"></div></div>
             <div class="sp-clock" id="clock1">—</div>
@@ -819,6 +892,8 @@
   }
   applyUiStyle();
   applyMapBox();
+  document.body.classList.add('sp-static');
+  setTimeout(function () { try { renderSummary(); } catch (e) {} }, 1500);
   function toggleState() {
     try { Native.forceState(state === 'drive' ? 'park' : 'drive'); } catch (e) {}
   }
@@ -1055,6 +1130,19 @@
       var h = tripSec / 3600;
       av.textContent = (h > 0.02 && tripKm > 0.05) ? Math.round(tripKm / h) : '0';
     }
+    var stKm = document.getElementById('stKm');
+    if (stKm) stKm.textContent = (tripKm < 10 ? tripKm.toFixed(1) : Math.round(tripKm)) + ' كم';
+    var stOil = document.getElementById('stOil'), stOilBar = document.getElementById('stOilBar');
+    if (stOil) {
+      if (!oilDate) { stOil.textContent = 'غير مسجل'; if (stOilBar) stOilBar.style.width = '0%'; }
+      else {
+        var rk = Math.round(oilIntKm - oilSince);
+        var ud = Math.floor((Date.now() - new Date(oilDate + 'T00:00:00').getTime()) / 86400000);
+        var rd = Math.round(oilIntDays - ud);
+        stOil.textContent = (rk <= 0 || rd <= 0) ? 'متأخر' : ('باقي ' + rk.toLocaleString('en') + ' كم، ' + rd + ' يوم');
+        if (stOilBar) stOilBar.style.width = Math.max(0, Math.min(100, (rk / oilIntKm) * 100)).toFixed(0) + '%';
+      }
+    }
     var oil = document.getElementById('sumOil'), oilD = document.getElementById('sumOilDays');
     if (!oilDate) {
       if (oil) oil.textContent = 'الزيت: غير مسجل';
@@ -1068,7 +1156,7 @@
       if (oilD) oilD.textContent = (late ? '' : '') + Math.abs(remKm).toLocaleString('en') + ' كم · ' + Math.abs(remDays) + ' يوم';
     }
   }
-  setInterval(function () { if (slideIdx === 3) { try { renderSummary(); } catch (e) {} } }, 30000);
+  setInterval(function () { try { renderSummary(); } catch (e) {} }, 30000);
 
   function renderDays(d) {
     if (!d || !d.time) return;
@@ -1086,6 +1174,17 @@
       th += '<div class="rain-row"><span class="rain-day">' + lbl + '</span><span class="rain-ico">' + ico +
             '</span><span class="rain-pct">' + mx + '° / ' + mn + '°</span></div>';
     }
+    var sd = document.getElementById('stDays');
+    if (sd) {
+      var dh = '';
+      for (var q = 0; q < d.time.length && q < 5; q++) {
+        var dtq = new Date(d.time[q] + 'T00:00:00');
+        var lq = q === 0 ? 'اليوم' : (q === 1 ? 'غدًا' : DAYS2[dtq.getDay()]);
+        dh += '<div class="sd"><div class="n">' + lq + '</div><div class="i">' + WXEMO(d.weather_code[q]) +
+              '</div><div class="v">' + Math.round(d.temperature_2m_max[q]) + '/' + Math.round(d.temperature_2m_min[q]) + '</div></div>';
+      }
+      sd.innerHTML = dh;
+    }
     var r = document.getElementById('rainList'), t = document.getElementById('tempList');
     if (r) r.innerHTML = rh;
     if (t) t.innerHTML = th;
@@ -1102,7 +1201,9 @@
   loadDays();
   setInterval(loadDays, 1800000);
 
+  var lastRows = null, lastNowMin = 0;
   function renderPrayerList(rows, nowMin) {
+    lastRows = rows; lastNowMin = nowMin;
     var el = document.getElementById('spList');
     if (!el || !rows || !rows.length) return;
     var cur = -1;
@@ -1113,6 +1214,19 @@
            '<span style="direction:ltr">' + fmt12(rows[i].min) + '</span></div>';
     }
     el.innerHTML = h;
+    var g = document.getElementById('stGrid');
+    if (g) {
+      var gh = '', items = [];
+      for (var j = 0; j < rows.length; j++) {
+        items.push({ name: rows[j].name, min: rows[j].min, now: j === cur });
+        if (j === 0 && typeof sunriseMin === 'number') items.push({ name: 'الشروق', min: sunriseMin, now: false });
+      }
+      for (var q2 = 0; q2 < items.length; q2++) {
+        gh += '<div class="pg' + (items[q2].now ? ' now' : '') + '"><span>' + items[q2].name +
+              '</span><span class="t">' + fmt12(items[q2].min) + '</span></div>';
+      }
+      g.innerHTML = gh;
+    }
   }
 
   var state = 'park';
@@ -1291,6 +1405,12 @@
   var DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
   var MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
 
+  function hijriStr(d) {
+    try {
+      return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',
+        { day: 'numeric', month: 'long', year: 'numeric' }).format(d) + 'هـ';
+    } catch (e) { return ''; }
+  }
   function tickClock() {
     var d = new Date();
     var h = d.getHours();
@@ -1304,6 +1424,12 @@
     setText('clock2', hm + suffix);
     setText('clock3', hm);
 
+    var sc = document.getElementById('stClock'); if (sc) sc.textContent = hm;
+    var sa = document.getElementById('stAmpm'); if (sa) sa.textContent = isPM ? 'م' : 'ص';
+    var sh = document.getElementById('stDateH');
+    if (sh) sh.textContent = DAYS[d.getDay()] + ' · ' + hijriStr(d);
+    var sg = document.getElementById('stDateG');
+    if (sg) sg.textContent = d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear();
     var ds = DAYS[d.getDay()] + ' · ' + d.getDate() + ' ' + MONTHS[d.getMonth()];
     setText('date1', ds);
     setText('dow1', DAYS[d.getDay()]);
@@ -1352,6 +1478,9 @@
         var c = CODES[code] || '—';
         setText('temp1', t + '°'); setText('cond1', c);
         setText('wx1', 'حائل ' + t + '°'); setText('wx2', 'حائل ' + t + '°');
+        setText('stDeg', t + '°'); setText('stCond', c);
+        try { var wi = document.getElementById('wxi'), si = document.getElementById('stWxi');
+              if (wi && si) si.innerHTML = wi.innerHTML; } catch (e) {}
         wxIcon(code);
       }).catch(function () {});
   }
@@ -1430,6 +1559,9 @@
       }
       pendingIqama = { key: dayKey, min: target };
     }
+    setText('stPName', label);
+    setText('stPTime', fmt12(target % 1440));
+    setText('stPRem', inIqama ? 'الوقت المتبقي للإقامة' : 'الوقت المتبقي للأذان');
     setText('prayer1', label + ' ' + fmt12(target % 1440));
     setText('nextPrayer2', label);
     var pb = document.getElementById('pbLbl');
@@ -1544,6 +1676,9 @@
     var frac = span > 0 ? (nowMinF - prayerSpanFrom) / span : 0;
     if (!isFinite(frac)) frac = 0;
     frac = Math.max(0, Math.min(1, frac));
+    setText('stPCount', two(h) + ':' + two(m));
+    var sbar = document.getElementById('stPBar');
+    if (sbar) sbar.style.width = (frac * 100).toFixed(1) + '%';
     var fill = document.getElementById('pbarFill');
     if (fill) fill.style.width = (frac * 100).toFixed(1) + '%';
     /* بطاقة الأذان: نفس العدّاد ونفس الشريط */
@@ -1827,6 +1962,7 @@
       .then(function (j) {
         sunriseMin = hhmm(j.daily.sunrise[0]);
         sunsetMin = hhmm(j.daily.sunset[0]);
+        try { if (lastRows) renderPrayerList(lastRows, lastNowMin); } catch (e) {}
         evaluateTheme();
       }).catch(function () {});
   }
