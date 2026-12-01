@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <style>
+  @font-face { font-family:'Thuluth'; src:url('fonts/AMoshref-Thulth.ttf'); }
   * { margin:0; padding:0; box-sizing:border-box; -webkit-font-smoothing:antialiased; -webkit-tap-highlight-color:transparent; }
   html,body { width:100%; height:100%; overflow:hidden; background:#08090B; }
   body { color:#F2F3F5; font-family:"SF Arabic","Noto Naskh Arabic","Droid Arabic Naskh","Geeza Pro",sans-serif;
@@ -142,19 +143,47 @@
 
 
   /* ---------- البطاقة الثابتة ---------- */
-  #spStatic { display:none; }
+  #spStatic { display:none; padding:14px 12px 8px; overflow:visible; }
   body.sp-static #spStatic { display:block; }
   body.sp-static #sidepanel .sp-time,
   body.sp-static #sidepanel .sp-prayer { display:none; }
-  #spStatic .st-time { display:flex; align-items:baseline; gap:6px; }
-  #spStatic .st-hm { font-size:31px; font-family:Roboto,Arial,sans-serif; direction:ltr; letter-spacing:-1px; line-height:1; color:#F2F5FA; }
-  #spStatic .st-ap { font-size:15px; color:#9AA4B2; }
-  #spStatic .st-date { font-size:13px; color:#E6ECF5; margin-top:4px; white-space:nowrap; }
+  #spStatic .st-day { font-family:'Thuluth',serif; font-size:38px; line-height:1.25; padding-top:8px; padding-bottom:4px; text-align:center; color:#D9B45F; }
+  #spStatic .st-orn { display:flex; align-items:center; justify-content:center; gap:7px; margin:2px 0 3px; }
+  #spStatic .st-orn i { display:block; height:1px; width:62px; background:linear-gradient(90deg,rgba(217,180,95,0),rgba(217,180,95,.6)); }
+  #spStatic .st-orn i.r { background:linear-gradient(90deg,rgba(217,180,95,.6),rgba(217,180,95,0)); }
+  #spStatic .st-orn b { width:5px; height:5px; background:#C79A3E; transform:rotate(45deg); }
+  body.day #spStatic .st-day { color:#8C6A12; }
+  body.day #spStatic .st-orn i { background-image:linear-gradient(90deg,rgba(140,106,18,0),rgba(140,106,18,.5)); }
+  body.day #spStatic .st-orn i.r { background-image:linear-gradient(90deg,rgba(140,106,18,.5),rgba(140,106,18,0)); }
+  body.day #spStatic .st-orn b { background:#A67C1A; }
+  #spStatic .st-chips { display:flex; gap:6px; align-items:stretch; margin-top:1px; }
+  #spStatic .st-chip { border-radius:14px; padding:4px 6px; text-align:center; }
+  #spStatic .st-chip.h { flex:1.35; background:linear-gradient(160deg,#132033,#0B1421);
+    border:1px solid rgba(210,225,245,.16); box-shadow:inset 0 1px 0 rgba(255,255,255,.10); }
+  #spStatic .st-chip.g { flex:1; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); }
+  body.day #spStatic .st-chip.g { background:linear-gradient(160deg,#FFFFFF,#EDF2F9); border-color:rgba(20,32,50,.10); }
+  #spStatic .st-mon { font-family:'Thuluth',serif; font-size:13px; color:#C9D6E6; line-height:1.15; }
+  #spStatic .st-num { font-family:Roboto,Arial,sans-serif; font-size:28px; font-weight:700; line-height:1.05;
+    background:linear-gradient(180deg,#FBFDFF 0%,#BFCEDF 26%,#667588 48%,#EEF5FC 60%,#7E8DA0 78%,#D9E4F0 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent; direction:ltr; }
+  #spStatic .st-gmon { font-size:10px; color:#AEB6C2; white-space:nowrap; }
+  body.day #spStatic .st-gmon { color:#5C6A7C; }
+  #spStatic .st-gnum { font-family:Roboto,Arial,sans-serif; font-size:22px; font-weight:700; color:#EAF1FF; line-height:1.1; direction:ltr; }
+  body.day #spStatic .st-gnum { color:#1E2A38; }
+  #spStatic .st-gyear { font-size:10px; color:#8A96A6; direction:ltr; }
+  #spStatic .st-time { display:block; text-align:center; margin-top:5px; line-height:1; }
+  #spStatic .st-hm { display:inline-block; font-size:30px; line-height:1; font-family:Roboto,Arial,sans-serif; direction:ltr; letter-spacing:-1px; line-height:1; color:#F2F5FA; }
+  #spStatic .st-ap { display:inline-block; font-size:17px; color:#9AA4B2; margin-right:5px; line-height:1; position:relative; top:-2px; }
+  #spStatic .st-date { font-size:12.5px; color:#E6ECF5; margin-top:3px; line-height:1.25; text-align:center; }
   #spStatic .st-date2 { font-size:10.5px; color:#7C8798; margin-top:0; }
-  #spStatic .st-date2 { font-size:11px; color:#7C8798; margin-top:1px; }
-  #spStatic .st-wx { display:flex; align-items:center; gap:7px; margin-top:4px; font-size:12px; color:#AEB6C2; }
-  #spStatic .st-wx .d { font-size:17px; color:#EAF1FF; direction:ltr; font-family:Roboto,Arial,sans-serif; }
-  #spStatic .st-next { margin-top:6px; padding:7px 10px; border-radius:16px;
+  #spStatic .st-date2 { font-size:10.5px; color:#7C8798; margin-top:1px; text-align:center; }
+  #spStatic { position:relative; }
+  #spStatic .st-wx { position:absolute; top:8px; left:8px; display:flex; align-items:center; gap:5px;
+    padding:2px 7px; border-radius:11px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.10);
+    font-size:10px; color:#AEB6C2; }
+  body.day #spStatic .st-wx { background:rgba(20,32,50,.05); border-color:rgba(20,32,50,.08); color:#4E5B6C; }
+  #spStatic .st-wx .d { font-size:15px; color:#EAF1FF; direction:ltr; font-family:Roboto,Arial,sans-serif; }
+  #spStatic .st-next { margin-top:3px; padding:4px 8px; border-radius:16px;
     background:linear-gradient(135deg,rgba(76,130,232,.22),rgba(76,130,232,.10));
     border:1px solid rgba(143,182,255,.28); }
   #spStatic .brow { display:flex; align-items:center; justify-content:space-between; }
@@ -165,18 +194,18 @@
   #spStatic .pbar { height:3px; border-radius:3px; background:rgba(255,255,255,.14); margin-top:7px; overflow:hidden; }
   #spStatic .pbar i { display:block; height:100%; background:linear-gradient(90deg,#2FA36B,#63DCA2); border-radius:3px; }
   #spStatic .st-grid { display:grid; grid-template-columns:1fr 1fr; gap:4px; margin-top:6px; }
-  #spStatic .pg { display:flex; justify-content:space-between; padding:3px 8px; border-radius:9px;
+  #spStatic .pg { display:flex; justify-content:space-between; padding:2px 7px; border-radius:9px;
     background:rgba(255,255,255,.035); border:1px solid rgba(255,255,255,.05); font-size:12.5px; color:#C6CDD8; }
   #spStatic .pg .t { direction:ltr; color:#8A93A1; }
   #spStatic .pg.now { background:rgba(76,130,232,.18); border-color:rgba(143,182,255,.28); color:#EAF1FF; }
   #spStatic .pg.now .t { color:#9FC2FF; }
-  #spStatic .st-days { display:flex; justify-content:space-between; gap:4px; margin-top:6px; padding:4px 6px;
+  #spStatic .st-days { display:flex; justify-content:space-between; gap:4px; margin-top:3px; padding:2px 5px;
     border-radius:12px; background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.055); }
   #spStatic .sd { text-align:center; flex:1; }
   #spStatic .sd .n { font-size:10.5px; color:#7C8798; }
   #spStatic .sd .i { font-size:11px; margin:0; }
   #spStatic .sd .v { font-size:10.5px; color:#C6CDD8; direction:ltr; }
-  #spStatic .st-maint { margin-top:6px; padding:5px 9px; border-radius:12px;
+  #spStatic .st-maint { margin-top:3px; padding:2px 8px; border-radius:12px;
     background:rgba(255,255,255,.035); border:1px solid rgba(255,255,255,.05); }
   #spStatic .ml { display:flex; justify-content:space-between; font-size:11.5px; color:#8A93A1; line-height:1.45; }
   #spStatic .ml b { color:#EAF1FF; font-weight:500; }
@@ -620,9 +649,13 @@
         <div id="sidepanel">
           <div class="spclose" onclick="closeOverlayPanel()">✕</div>
           <div class="sp-card" id="spStatic">
+            <div class="st-day" id="stDay">—</div>
+            <div class="st-orn"><i></i><b></b><i class="r"></i></div>
+            <div class="st-chips">
+              <div class="st-chip h"><div class="st-mon" id="stHMonth">—</div><div class="st-num" id="stHDay">—</div></div>
+              <div class="st-chip g"><div class="st-gmon" id="stGMonth">—</div><div class="st-gnum" id="stGDay">—</div><div class="st-gyear" id="stGYear">—</div></div>
+            </div>
             <div class="st-time"><span class="st-hm" id="stClock">—</span><span class="st-ap" id="stAmpm">م</span></div>
-            <div class="st-date" id="stDateH">—</div>
-            <div class="st-date2" id="stDateG">—</div>
             <div class="st-wx"><span id="stWxi">☀️</span><span class="d" id="stDeg">—</span><span id="stCond">—</span></div>
             <div class="st-next">
               <div class="brow">
@@ -899,7 +932,7 @@
     try { Native.forceState(state === 'drive' ? 'park' : 'drive'); } catch (e) {}
   }
   function toggleThemeBtn() {
-    var isDay = document.documentElement.className === 'day';
+    var isDay = document.documentElement.classList.contains('day');
     themeMode = isDay ? 'night' : 'day';
     evaluateTheme();
     var b = document.getElementById('themeBtn');
@@ -1132,7 +1165,7 @@
       av.textContent = (h > 0.02 && tripKm > 0.05) ? Math.round(tripKm / h) : '0';
     }
     var stKm = document.getElementById('stKm');
-    if (stKm) stKm.textContent = (tripKm < 10 ? tripKm.toFixed(1) : Math.round(tripKm)) + ' كم';
+    if (stKm) stKm.innerHTML = '<span dir="ltr">' + (tripKm < 10 ? tripKm.toFixed(1) : Math.round(tripKm)) + '</span> كم';
     var stOil = document.getElementById('stOil'), stOilBar = document.getElementById('stOilBar');
     if (stOil) {
       if (!oilDate) { stOil.textContent = 'غير مسجل'; if (stOilBar) stOilBar.style.width = '0%'; }
@@ -1140,7 +1173,7 @@
         var rk = Math.round(oilIntKm - oilSince);
         var ud = Math.floor((Date.now() - new Date(oilDate + 'T00:00:00').getTime()) / 86400000);
         var rd = Math.round(oilIntDays - ud);
-        stOil.textContent = (rk <= 0 || rd <= 0) ? 'متأخر' : ('باقي ' + rk.toLocaleString('en') + ' كم، ' + rd + ' يوم');
+        stOil.innerHTML = (rk <= 0 || rd <= 0) ? 'متأخر' : ('باقي <span dir="ltr">' + rk.toLocaleString('en') + '</span> كم، <span dir="ltr">' + rd + '</span> يوم');
         if (stOilBar) stOilBar.style.width = Math.max(0, Math.min(100, (rk / oilIntKm) * 100)).toFixed(0) + '%';
       }
     }
@@ -1260,7 +1293,7 @@
     var s = Math.sin(lat * Math.PI / 180);
     return (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * TILE * Math.pow(2, MAPZ);
   }
-  function themeName() { return document.documentElement.className === 'day' ? 'light' : 'dark'; }
+  function themeName() { return document.documentElement.classList.contains('day') ? 'light' : 'dark'; }
   function netTileUrl(z, x, y) {
     var style = themeName() === 'light' ? 'World_Light_Gray_Base' : 'World_Dark_Gray_Base';
     return 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/' + style + '/MapServer/tile/' + z + '/' + y + '/' + x;
@@ -1406,6 +1439,9 @@
   var DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
   var MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
 
+  function toLatin(v) {
+    return String(v).replace(/[٠-٩]/g, function (ch) { return String('٠١٢٣٤٥٦٧٨٩'.indexOf(ch)); });
+  }
   function hijriStr(d) {
     try {
       return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',
@@ -1427,10 +1463,15 @@
 
     var sc = document.getElementById('stClock'); if (sc) sc.textContent = hm;
     var sa = document.getElementById('stAmpm'); if (sa) sa.textContent = isPM ? 'م' : 'ص';
-    var sh = document.getElementById('stDateH');
-    if (sh) sh.textContent = DAYS[d.getDay()] + ' · ' + hijriStr(d);
-    var sg = document.getElementById('stDateG');
-    if (sg) sg.textContent = d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear();
+    setText('stDay', DAYS[d.getDay()]);
+    var hj = hijriStr(d).replace(/هـ/g, '').replace(/\s+/g, ' ').trim().split(' ');
+    if (hj.length >= 3) {
+      setText('stHDay', toLatin(hj[0]));
+      setText('stHMonth', hj.slice(1, hj.length - 1).join(' '));
+    }
+    setText('stGMonth', MONTHS[d.getMonth()]);
+    setText('stGDay', String(d.getDate()));
+    setText('stGYear', String(d.getFullYear()));
     var ds = DAYS[d.getDay()] + ' · ' + d.getDate() + ' ' + MONTHS[d.getMonth()];
     setText('date1', ds);
     setText('dow1', DAYS[d.getDay()]);
@@ -1480,9 +1521,9 @@
         setText('temp1', t + '°'); setText('cond1', c);
         setText('wx1', 'حائل ' + t + '°'); setText('wx2', 'حائل ' + t + '°');
         setText('stDeg', t + '°'); setText('stCond', c);
+        wxIcon(code);
         try { var wi = document.getElementById('wxi'), si = document.getElementById('stWxi');
               if (wi && si) si.innerHTML = wi.innerHTML; } catch (e) {}
-        wxIcon(code);
       }).catch(function () {});
   }
   loadWeather();
@@ -1929,10 +1970,9 @@
   /* ---------- الثيم ---------- */
   var themeMode = 'auto', sunriseMin = null, sunsetMin = null;
   function setThemeClass(day) {
-    var want = day ? 'day' : '';
-    if (document.documentElement.className === want) return;
-    document.documentElement.className = want;
-    document.body.className = want;
+    if (document.body.classList.contains('day') === !!day) return;
+    document.body.classList.toggle('day', !!day);
+    document.documentElement.classList.toggle('day', !!day);
     for (var k in tileEls) {
       if (tileEls[k].parentNode) tileEls[k].parentNode.removeChild(tileEls[k]);
       delete tileEls[k];
