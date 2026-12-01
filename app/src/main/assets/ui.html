@@ -147,7 +147,7 @@
   body.sp-static #spStatic { display:block; }
   body.sp-static #sidepanel .sp-time,
   body.sp-static #sidepanel .sp-prayer { display:none; }
-  #spStatic .st-day { font-family:'Thuluth',serif; font-size:38px; line-height:1.25; padding-top:8px; padding-bottom:4px; text-align:center; color:#D9B45F; }
+  #spStatic .st-day { display:flex; align-items:center; justify-content:center; font-family:'Thuluth',serif; font-size:54px; line-height:1.05; padding-top:10px; padding-bottom:8px; transform:translateX(-18px); text-align:center; color:#D9B45F; }
   #spStatic .st-orn { display:flex; align-items:center; justify-content:center; gap:7px; margin:2px 0 3px; }
   #spStatic .st-orn i { display:block; height:1px; width:62px; background:linear-gradient(90deg,rgba(217,180,95,0),rgba(217,180,95,.6)); }
   #spStatic .st-orn i.r { background:linear-gradient(90deg,rgba(217,180,95,.6),rgba(217,180,95,0)); }
@@ -171,19 +171,34 @@
   #spStatic .st-gnum { font-family:Roboto,Arial,sans-serif; font-size:22px; font-weight:700; color:#EAF1FF; line-height:1.1; direction:ltr; }
   body.day #spStatic .st-gnum { color:#1E2A38; }
   #spStatic .st-gyear { font-size:10px; color:#8A96A6; direction:ltr; }
-  #spStatic .st-time { display:block; text-align:center; margin-top:5px; line-height:1; }
-  #spStatic .st-hm { display:inline-block; font-size:30px; line-height:1; font-family:Roboto,Arial,sans-serif; direction:ltr; letter-spacing:-1px; line-height:1; color:#F2F5FA; }
-  #spStatic .st-ap { display:inline-block; font-size:17px; color:#9AA4B2; margin-right:5px; line-height:1; position:relative; top:-2px; }
+  #spStatic .st-hyear { font-size:10px; color:#8FA0B5; direction:ltr; margin-top:-2px; }
+  #spStatic .st-time { position:absolute; top:6px; right:6px; display:flex; align-items:baseline; gap:3px;
+    padding:2px 8px; border-radius:11px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.10); line-height:1; }
+  body.day #spStatic .st-time { background:rgba(20,32,50,.05); border-color:rgba(20,32,50,.08); }
+  #spStatic .st-hm { display:inline-block; font-size:17px; line-height:1; font-family:Roboto,Arial,sans-serif; direction:ltr; letter-spacing:-1px; line-height:1; color:#F2F5FA; }
+  #spStatic .st-ap { display:inline-block; font-size:11px; color:#9AA4B2; line-height:1; }
   #spStatic .st-date { font-size:12.5px; color:#E6ECF5; margin-top:3px; line-height:1.25; text-align:center; }
   #spStatic .st-date2 { font-size:10.5px; color:#7C8798; margin-top:0; }
   #spStatic .st-date2 { font-size:10.5px; color:#7C8798; margin-top:1px; text-align:center; }
   #spStatic { position:relative; }
-  #spStatic .st-wx { position:absolute; top:8px; left:8px; display:flex; align-items:center; gap:5px;
+  #spStatic .st-wx { position:absolute; top:6px; left:6px; display:flex; align-items:center; gap:4px;
     padding:2px 7px; border-radius:11px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.10);
     font-size:10px; color:#AEB6C2; }
+  #spStatic .st-wx #stCond { display:none; }
   body.day #spStatic .st-wx { background:rgba(20,32,50,.05); border-color:rgba(20,32,50,.08); color:#4E5B6C; }
   #spStatic .st-wx .d { font-size:15px; color:#EAF1FF; direction:ltr; font-family:Roboto,Arial,sans-serif; }
-  #spStatic .st-next { margin-top:3px; padding:4px 8px; border-radius:16px;
+  #spStatic .nline { display:flex; align-items:center; gap:7px; }
+  #spStatic .nline .n { font-size:15px; color:#CFE0FF; }
+  #spStatic .nline .v { white-space:nowrap; font-size:14px; color:#7FA8E8; }
+  #spStatic .nline .v b { font-weight:500; }
+  #spStatic .nline .v i { font-style:normal; font-size:11px; }
+  body.day #spStatic .nline .n { color:#1E4EA8; }
+  body.day #spStatic .nline .v { color:#3D74C9; }
+  #spStatic .brow2 { display:flex; align-items:center; justify-content:space-between; min-height:30px; }
+  #spStatic .st-count { font-family:Roboto,Arial,sans-serif; font-size:15px; font-weight:600; color:#CFE0FF;
+    direction:ltr; letter-spacing:0.3px; line-height:1.1; }
+  body.day #spStatic .st-count { color:#1E4EA8; }
+  #spStatic .st-next { position:relative; margin-top:3px; padding:6px 9px 12px; border-radius:16px;
     background:linear-gradient(135deg,rgba(76,130,232,.22),rgba(76,130,232,.10));
     border:1px solid rgba(143,182,255,.28); }
   #spStatic .brow { display:flex; align-items:center; justify-content:space-between; }
@@ -191,21 +206,43 @@
   #spStatic .st-next .s { font-size:10.5px; color:#9FC2FF; margin-top:2px; }
   #spStatic .st-next .v { font-size:18px; color:#EAF1FF; direction:ltr; font-family:Roboto,Arial,sans-serif; }
   #spStatic .st-next .c { font-size:10.5px; color:#9FC2FF; direction:ltr; }
-  #spStatic .pbar { height:3px; border-radius:3px; background:rgba(255,255,255,.14); margin-top:7px; overflow:hidden; }
+  #spStatic .pbar { position:absolute; left:9px; right:9px; bottom:6px; height:3px; border-radius:3px; background:rgba(255,255,255,.14); overflow:hidden; }
   #spStatic .pbar i { display:block; height:100%; background:linear-gradient(90deg,#2FA36B,#63DCA2); border-radius:3px; }
-  #spStatic .st-grid { display:grid; grid-template-columns:1fr 1fr; gap:4px; margin-top:6px; }
-  #spStatic .pg { display:flex; justify-content:space-between; padding:2px 7px; border-radius:9px;
-    background:rgba(255,255,255,.035); border:1px solid rgba(255,255,255,.05); font-size:12.5px; color:#C6CDD8; }
-  #spStatic .pg .t { direction:ltr; color:#8A93A1; }
+  #spStatic .st-duo { display:flex; gap:6px; margin-top:7px; align-items:flex-start; }
+  #spStatic .st-grid { display:flex; flex-direction:column; gap:4px; flex:1 1 0; min-width:0; margin-top:0; }
+  #spStatic .st-days { display:flex; flex-direction:column; gap:4px; flex:1 1 0; min-width:0; margin-top:0; padding:0; background:none; border:0; }
+  #spStatic .pg { display:flex; align-items:center; justify-content:space-between; height:24px; padding:0 7px; border-radius:8px; font-weight:500;
+    background:rgba(255,255,255,.035); border:1px solid rgba(255,255,255,.05); font-size:12px; color:#C6CDD8; line-height:1; }
+  #spStatic .pg .t { white-space:nowrap; color:#8A93A1; font-size:12px; font-weight:500; }
+  #spStatic .pg .t b { font-weight:500; }
+  #spStatic .pg .t i { font-style:normal; font-size:10px; }
   #spStatic .pg.now { background:rgba(76,130,232,.18); border-color:rgba(143,182,255,.28); color:#EAF1FF; }
   #spStatic .pg.now .t { color:#9FC2FF; }
-  #spStatic .st-days { display:flex; justify-content:space-between; gap:4px; margin-top:3px; padding:2px 5px;
-    border-radius:12px; background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.055); }
-  #spStatic .sd { text-align:center; flex:1; }
-  #spStatic .sd .n { font-size:10.5px; color:#7C8798; }
-  #spStatic .sd .i { font-size:11px; margin:0; }
-  #spStatic .sd .v { font-size:10.5px; color:#C6CDD8; direction:ltr; }
-  #spStatic .st-maint { margin-top:3px; padding:2px 8px; border-radius:12px;
+  
+  #spStatic .sd { display:flex; align-items:center; gap:4px; text-align:right; }
+  #spStatic .sd .n { font-size:12px; color:#C6CDD8; flex:1; line-height:1; font-weight:500; }
+  #spStatic .sd .i { font-size:9.5px; margin:0; }
+  #spStatic .sd .t { direction:ltr; color:#8A93A1; font-size:12px; white-space:nowrap; line-height:1; font-weight:500; }
+  #spStatic .st-next { margin-top:8px; }
+  #spStatic .st-maint { margin-top:8px; }
+  #spStatic .oilrow { display:flex; align-items:center; gap:9px; }
+  #spStatic .ring { width:42px; height:42px; flex:0 0 42px; border-radius:50%; position:relative;
+    display:flex; align-items:center; justify-content:center;
+    background:conic-gradient(#4C82E8 0 0%, rgba(140,160,190,.22) 0% 100%); }
+  #spStatic .ring:before { content:''; position:absolute; inset:4px; border-radius:50%; background:#16202C; }
+  body.day #spStatic .ring:before { background:#FFFFFF; }
+  #spStatic .ring span { position:relative; font-family:Roboto,Arial,sans-serif; font-size:12px; font-weight:700; color:#EAF1FF; direction:ltr; }
+  body.day #spStatic .ring span { color:#2A3746; }
+  #spStatic .oilcx { flex:1; min-width:0; }
+  #spStatic .oilT { font-size:11px; color:#A9B3C1; }
+  body.day #spStatic .oilT { color:#5C6A7C; }
+  #spStatic .oilS { font-size:10px; color:#8A93A1; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #spStatic .oilS b { color:#EAF1FF; font-weight:600; }
+  body.day #spStatic .oilS b { color:#1E2A38; }
+  #spStatic .trip { font-size:10px; color:#8A93A1; white-space:nowrap; flex:0 0 auto; }
+  #spStatic .trip b { color:#EAF1FF; font-weight:600; }
+  body.day #spStatic .trip b { color:#1E2A38; }
+  #spStatic .st-maint { margin-top:8px; padding:7px 9px; border-radius:14px;
     background:rgba(255,255,255,.035); border:1px solid rgba(255,255,255,.05); }
   #spStatic .ml { display:flex; justify-content:space-between; font-size:11.5px; color:#8A93A1; line-height:1.45; }
   #spStatic .ml b { color:#EAF1FF; font-weight:500; }
@@ -220,6 +257,8 @@
   body.day #spStatic .pg { background:rgba(16,24,40,.04); border-color:rgba(16,24,40,.06); color:#39424F; }
   body.day #spStatic .st-days, body.day #spStatic .st-maint { background:rgba(16,24,40,.03); border-color:rgba(16,24,40,.06); }
   body.day #spStatic .st-days .v { color:#39424F; }
+  body.day #spStatic .sd .n { color:#39424F; }
+  body.day #spStatic .sd .t { color:#6C7A8C; }
   body.day #spStatic .ml { color:#586372; }
   body.day #spStatic .ml b { color:#1E2A38; }
 
@@ -474,11 +513,11 @@
   .sp-row.now { color:#DCE7FF; font-weight:600; font-size:16.5px; }
   .day .sp-row { color:#5E6878; border-bottom-color:rgba(20,30,48,.06); }
   .day .sp-row.now { color:#1E4EA8; }
-  .sp-btns { margin-top:10px; }
-  .sp-btns .sp-ico { margin:0 7px; }
-  .sp-pill { height:48px; border-radius:18px; display:flex; align-items:center; justify-content:center; font-size:15px;
+  .sp-btns { margin-top:8px; margin-bottom:6px; }
+  .sp-btns .sp-ico { margin:0 8px; }
+  .sp-pill { height:44px; border-radius:18px; display:flex; align-items:center; justify-content:center; font-size:15px;
     background:rgba(76,130,232,.18); border:1px solid rgba(143,182,255,.35); color:#DCE7FF; }
-  .sp-ico { width:48px; height:48px; border-radius:18px; display:flex; align-items:center; justify-content:center;
+  .sp-ico { width:44px; height:44px; border-radius:18px; display:flex; align-items:center; justify-content:center;
     background:rgba(255,255,255,.055); border:1px solid rgba(255,255,255,.08); }
   .sp-ico svg { width:24px; height:24px; stroke:#9AA4B2; fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
   .sp-ico.on { background:rgba(76,130,232,.24); border-color:rgba(143,182,255,.45); }
@@ -514,6 +553,15 @@
   body.nomed .media, body.nomed .media-mini { display:none; }
 
   /* صفحة الخيارات */
+  .oilmini { display:flex; align-items:center; gap:8px; margin-left:auto; padding-left:10px; }
+  .oring { width:34px; height:34px; border-radius:50%; position:relative; display:flex; align-items:center; justify-content:center;
+    background:conic-gradient(#4C82E8 0 0%, rgba(140,160,190,.25) 0% 100%); }
+  .oring:before { content:''; position:absolute; inset:4px; border-radius:50%; background:#12161C; }
+  .day .oring:before { background:#FFFFFF; }
+  .oring span { position:relative; font-family:Roboto,Arial,sans-serif; font-size:10px; font-weight:700; color:#EAF1FF; direction:ltr; }
+  .day .oring span { color:#2A3746; }
+  .oinfo { font-size:12px; color:#9AA4B2; }
+  .day .oinfo { color:#5C6A7C; }
   .opts-ov { position:absolute; top:0; left:0; width:1024px; height:600px; z-index:9500; display:none;
     align-items:center; justify-content:center; background:rgba(4,6,9,.62); }
   .opts-ov.on { display:flex; }
@@ -650,26 +698,23 @@
           <div class="spclose" onclick="closeOverlayPanel()">✕</div>
           <div class="sp-card" id="spStatic">
             <div class="st-day" id="stDay">—</div>
-            <div class="st-orn"><i></i><b></b><i class="r"></i></div>
             <div class="st-chips">
-              <div class="st-chip h"><div class="st-mon" id="stHMonth">—</div><div class="st-num" id="stHDay">—</div></div>
+              <div class="st-chip h"><div class="st-mon" id="stHMonth">—</div><div class="st-num" id="stHDay">—</div><div class="st-hyear" id="stHYear">—</div></div>
               <div class="st-chip g"><div class="st-gmon" id="stGMonth">—</div><div class="st-gnum" id="stGDay">—</div><div class="st-gyear" id="stGYear">—</div></div>
             </div>
             <div class="st-time"><span class="st-hm" id="stClock">—</span><span class="st-ap" id="stAmpm">م</span></div>
             <div class="st-wx"><span id="stWxi">☀️</span><span class="d" id="stDeg">—</span><span id="stCond">—</span></div>
             <div class="st-next">
-              <div class="brow">
-                <div><div class="n" id="stPName">—</div><div class="s" id="stPRem">—</div></div>
-                <div style="text-align:left"><div class="v" id="stPTime">—</div><div class="c" id="stPCount">—</div></div>
+              <div class="brow2">
+                <div class="nline"><span class="n" id="stPName">—</span><span class="v" id="stPTime">—</span></div>
+                <div class="st-count" id="stPCount">—</div>
               </div>
+              <div class="s" id="stPRem" style="display:none">—</div>
               <div class="pbar"><i id="stPBar" style="width:0%"></i></div>
             </div>
-            <div class="st-grid" id="stGrid"></div>
-            <div class="st-days" id="stDays"></div>
-            <div class="st-maint">
-              <div class="ml"><span>الزيت</span><span id="stOil">—</span></div>
-              <div class="mbar"><i id="stOilBar" style="width:0%"></i></div>
-              <div class="ml"><span>المسافة اليوم</span><b id="stKm">0 كم</b></div>
+            <div class="st-duo">
+              <div class="st-grid" id="stGrid"></div>
+              <div class="st-days" id="stDays"></div>
             </div>
           </div>
           <div class="sp-card sp-time">
@@ -1165,16 +1210,32 @@
       av.textContent = (h > 0.02 && tripKm > 0.05) ? Math.round(tripKm / h) : '0';
     }
     var stKm = document.getElementById('stKm');
-    if (stKm) stKm.innerHTML = '<span dir="ltr">' + (tripKm < 10 ? tripKm.toFixed(1) : Math.round(tripKm)) + '</span> كم';
-    var stOil = document.getElementById('stOil'), stOilBar = document.getElementById('stOilBar');
-    if (stOil) {
-      if (!oilDate) { stOil.textContent = 'غير مسجل'; if (stOilBar) stOilBar.style.width = '0%'; }
+    if (stKm) stKm.innerHTML = '<span dir="ltr">' + (tripKm < 10 ? tripKm.toFixed(1) : Math.round(tripKm)) + '</span>';
+    var oilInfo = document.getElementById('oilInfo');
+    var setRing = document.getElementById('setRing'), setPct = document.getElementById('setPct');
+    var stOil = document.getElementById('stOil');
+    if (oilInfo || stOil) {
+      var ring = document.getElementById('stRing'), pctEl = document.getElementById('stOilPct');
+      if (!oilDate) {
+        if (oilInfo) oilInfo.textContent = 'غير مسجل';
+        if (setRing) setRing.style.background = 'conic-gradient(#4C82E8 0 0%, rgba(140,160,190,.25) 0% 100%)';
+        if (setPct) setPct.textContent = '—';
+        if (stOil) stOil.textContent = 'غير مسجل';
+        if (ring) ring.style.background = 'conic-gradient(#4C82E8 0 0%, rgba(140,160,190,.22) 0% 100%)';
+        if (pctEl) pctEl.textContent = '—';
+      }
       else {
         var rk = Math.round(oilIntKm - oilSince);
         var ud = Math.floor((Date.now() - new Date(oilDate + 'T00:00:00').getTime()) / 86400000);
         var rd = Math.round(oilIntDays - ud);
-        stOil.innerHTML = (rk <= 0 || rd <= 0) ? 'متأخر' : ('باقي <span dir="ltr">' + rk.toLocaleString('en') + '</span> كم، <span dir="ltr">' + rd + '</span> يوم');
-        if (stOilBar) stOilBar.style.width = Math.max(0, Math.min(100, (rk / oilIntKm) * 100)).toFixed(0) + '%';
+        var pct = Math.max(0, Math.min(100, Math.round((rk / oilIntKm) * 100)));
+        var ring2 = document.getElementById('stRing'), pctEl2 = document.getElementById('stOilPct');
+        if (ring2) ring2.style.background = 'conic-gradient(#4C82E8 0 ' + pct + '%, rgba(140,160,190,.22) ' + pct + '% 100%)';
+        if (pctEl2) pctEl2.textContent = (rk <= 0 || rd <= 0) ? '!' : (pct + '%');
+        if (stOil) stOil.innerHTML = (rk <= 0 || rd <= 0) ? 'متأخر' : ('باقي <b dir="ltr">' + rk.toLocaleString('en') + '</b> كم · <b dir="ltr">' + rd + '</b> يوم');
+        if (oilInfo) oilInfo.textContent = (rk <= 0 || rd <= 0) ? 'متأخر' : ('باقي ' + rk.toLocaleString('en') + ' كم · ' + rd + ' يوم');
+        if (setRing) setRing.style.background = 'conic-gradient(#4C82E8 0 ' + pct + '%, rgba(140,160,190,.25) ' + pct + '% 100%)';
+        if (setPct) setPct.textContent = (rk <= 0 || rd <= 0) ? '!' : (pct + '%');
       }
     }
     var oil = document.getElementById('sumOil'), oilD = document.getElementById('sumOilDays');
@@ -1211,11 +1272,11 @@
     var sd = document.getElementById('stDays');
     if (sd) {
       var dh = '';
-      for (var q = 0; q < d.time.length && q < 5; q++) {
+      for (var q = 0; q < d.time.length && q < 6; q++) {
         var dtq = new Date(d.time[q] + 'T00:00:00');
         var lq = q === 0 ? 'اليوم' : (q === 1 ? 'غدًا' : DAYS2[dtq.getDay()]);
-        dh += '<div class="sd"><div class="n">' + lq + '</div><div class="i">' + WXEMO(d.weather_code[q]) +
-              '</div><div class="v">' + Math.round(d.temperature_2m_max[q]) + '/' + Math.round(d.temperature_2m_min[q]) + '</div></div>';
+        dh += '<div class="pg sd"><span class="n">' + lq + '</span><span class="i">' + WXEMO(d.weather_code[q]) +
+              '</span><span class="t">' + Math.round(d.temperature_2m_max[q]) + '°/' + Math.round(d.temperature_2m_min[q]) + '°</span></div>';
       }
       sd.innerHTML = dh;
     }
@@ -1227,7 +1288,7 @@
     var p = curPos();
     fetch('https://api.open-meteo.com/v1/forecast?latitude=' + p.lat + '&longitude=' + p.lon +
           '&daily=precipitation_probability_max,temperature_2m_max,temperature_2m_min,weather_code' +
-          '&timezone=Asia%2FRiyadh&forecast_days=5')
+          '&timezone=Asia%2FRiyadh&forecast_days=6')
       .then(function (r) { return r.json(); })
       .then(function (j) { renderDays(j.daily); })
       .catch(function () {});
@@ -1257,7 +1318,7 @@
       }
       for (var q2 = 0; q2 < items.length; q2++) {
         gh += '<div class="pg' + (items[q2].now ? ' now' : '') + '"><span>' + items[q2].name +
-              '</span><span class="t">' + fmt12(items[q2].min) + '</span></div>';
+              '</span><span class="t">' + fmt12p(items[q2].min) + '</span></div>';
       }
       g.innerHTML = gh;
     }
@@ -1437,6 +1498,7 @@
   function two(n) { return n < 10 ? '0' + n : '' + n; }
 
   var DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+  var DAYSK = ['الأحـــــــد', 'الاثنيـــــــن', 'الثلاثـــــــاء', 'الأربعـــــــاء', 'الخميـــــــس', 'الجمعـــــــة', 'السبـــــــت'];
   var MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
 
   function toLatin(v) {
@@ -1463,11 +1525,12 @@
 
     var sc = document.getElementById('stClock'); if (sc) sc.textContent = hm;
     var sa = document.getElementById('stAmpm'); if (sa) sa.textContent = isPM ? 'م' : 'ص';
-    setText('stDay', DAYS[d.getDay()]);
+    setText('stDay', DAYSK[d.getDay()]);
     var hj = hijriStr(d).replace(/هـ/g, '').replace(/\s+/g, ' ').trim().split(' ');
     if (hj.length >= 3) {
       setText('stHDay', toLatin(hj[0]));
       setText('stHMonth', hj.slice(1, hj.length - 1).join(' '));
+      setText('stHYear', toLatin(hj[hj.length - 1]));
     }
     setText('stGMonth', MONTHS[d.getMonth()]);
     setText('stGDay', String(d.getDate()));
@@ -1533,7 +1596,7 @@
   var NAMES = [['Fajr','الفجر'], ['Dhuhr','الظهر'], ['Asr','العصر'], ['Maghrib','المغرب'], ['Isha','العشاء']];
   var nextPrayerMin = null;
   var lastPrayerFetch = 0;
-  var prayerSpanFrom = 0, prayerSpanTo = 1;
+  var prayerSpanFrom = 0, prayerSpanTo = 1, lastReapply = 0, lastRows = null;
   var lastPosKey = '';
 
   function curPos() {
@@ -1590,6 +1653,7 @@
     nextPrayerMin = target;
     prayerSpanFrom = from;
     prayerSpanTo = target;
+    lastRows = rows;
     try { renderPrayerList(rows, nowMin); } catch (e) {}
     if (inIqama) {
       var dayKey = now.toDateString() + '|' + inIqama.name;
@@ -1602,7 +1666,7 @@
       pendingIqama = { key: dayKey, min: target };
     }
     setText('stPName', label);
-    setText('stPTime', fmt12(target % 1440));
+    var stPT = document.getElementById('stPTime'); if (stPT) stPT.innerHTML = fmt12p(target % 1440);
     setText('stPRem', inIqama ? 'الوقت المتبقي للإقامة' : 'الوقت المتبقي للأذان');
     setText('prayer1', label + ' ' + fmt12(target % 1440));
     setText('nextPrayer2', label);
@@ -1714,11 +1778,21 @@
     setText('nextCount2', two(h) + ':' + two(m) + ':' + two(s));
     /* شريط تقدم الوقت بين الصلاة السابقة والقادمة */
     var nowMinF = d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60;
-    var span = prayerSpanTo - prayerSpanFrom;
-    var frac = span > 0 ? (nowMinF - prayerSpanFrom) / span : 0;
+    var spanF = prayerSpanFrom, spanT = prayerSpanTo;
+    if (lastRows && lastRows.length) {
+      var nm = nowMinF % 1440, tgt = nextPrayerMin;
+      if (tgt <= nm) tgt += 1440;
+      var frm = null;
+      for (var ri = 0; ri < lastRows.length; ri++) { if (lastRows[ri].min <= nm) frm = lastRows[ri].min; }
+      if (frm === null) frm = lastRows[lastRows.length - 1].min - 1440;
+      spanF = frm; spanT = tgt;
+    }
+    var span = spanT - spanF;
+    var frac = span > 0 ? (nowMinF - spanF) / span : 0;
     if (!isFinite(frac)) frac = 0;
     frac = Math.max(0, Math.min(1, frac));
-    setText('stPCount', two(h) + ':' + two(m));
+    setText('stPCount', two(h) + ':' + two(m) + ':' + two(s));
+    if (nowMinF >= prayerSpanTo && Date.now() - lastReapply > 120000) { lastReapply = Date.now(); try { loadPrayer(); } catch (e) {} }
     var sbar = document.getElementById('stPBar');
     if (sbar) sbar.style.width = (frac * 100).toFixed(1) + '%';
     var fill = document.getElementById('pbarFill');
@@ -1730,6 +1804,11 @@
       var ab = document.getElementById('adBar');
       if (ab) ab.style.width = (frac * 100).toFixed(1) + '%';
     }
+  }
+  function fmt12p(mins) {
+    var h = Math.floor(mins / 60) % 24, m = mins % 60;
+    var pp = h >= 12 ? 'م' : 'ص'; var h12 = h % 12; if (h12 === 0) h12 = 12;
+    return h12 + ':' + two(m) + ' ' + pp;
   }
   function fmt12(mins) {
     var h = Math.floor(mins / 60) % 24, m = mins % 60;
@@ -2062,7 +2141,7 @@
           <div onclick="setMapBox(false)" id="mapFullSeg">كامل الشاشة</div><div onclick="setMapBox(true)" id="mapBoxSeg">داخل مربع</div></div></div>
         <div class="opt-row"><span>سطوع الشاشة</span><div class="seg">
           <div onclick="setBright(0.4)">منخفض</div><div onclick="setBright(0.7)">متوسط</div><div onclick="setBright(1)">عالي</div></div></div>
-        <div class="opt-row"><span>تغيير الزيت</span><div class="opt-btn" onclick="openOil()">تسجيل</div></div>
+        <div class="opt-row"><span>تغيير الزيت</span><div class="grow"></div><div class="oilmini"><div class="oring" id="setRing"><span id="setPct">—</span></div><div class="oinfo" id="oilInfo">—</div></div><div class="opt-btn" style="margin-left:8px" onclick="openOil()">تسجيل</div></div>
         <div class="opt-row"><span>تطبيقات الشبكة</span><div class="opt-btn" onclick="openAppsPicker()">اختيار التطبيقات</div></div>
         <div class="opt-row"><span>شريط الصوتيات</span><div class="seg">
           <div onclick="setMediaBar(true)">إظهار</div><div onclick="setMediaBar(false)">إخفاء</div></div></div>
